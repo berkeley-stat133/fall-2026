@@ -331,28 +331,101 @@ ul.task-list li input[type="checkbox"] {
 
 <p><img src="images/posit-assistant.png" class="tool-logo" alt="Posit Assistant logo" height="84"></p>
 <p><strong>Posit Assistant</strong> is an AI agent built into <a href="../tools/positron.html">Positron</a>. You chat with it in a panel beside your code, and, unlike a plain chat window, it can act: it reads the files in your folder, looks at the objects in your R session, runs R code and shell commands, and edits files. You decide how much of that it may do without asking.</p>
-<p>Posit Assistant needs a language model to work with. In Stat 133 we use the models that come with <a href="../tools/code-completion.html">GitHub Copilot</a>.</p>
+<p>Posit Assistant needs a language model to work with. While you can pay for an API key from a commercial provider like OpenAI or Anthropic, you can get access to models for free through two methods.</p>
+<ul>
+<li><strong>NRP</strong> (recommended). The <a href="https://nrp.ai/">National Research Platform</a> hosts open-weight models on computers at UCSD and gives them to the class for free, with no monthly limit. You join the class on NRP with a link that was emailed to you, and get an API key.</li>
+<li><strong>GitHub Copilot.</strong> The models that come with your <a href="../tools/code-completion.html">GitHub Copilot</a> plan. Copilot Free allows about 50 chat requests a month.</li>
+</ul>
 <section id="before-you-start" class="level2">
 <h2 class="anchored" data-anchor-id="before-you-start">1. Before you start</h2>
 <ul>
-<li>Follow the <a href="../tools/code-completion.html">GitHub Copilot</a> guide through step 3, so that Copilot is on for your GitHub account and connected to Positron. That connection is all Posit Assistant needs; there’s no separate key.</li>
+<li>Update Positron to 2026.11 or later with <strong>Positron → Check for Updates…</strong> (macOS) or <strong>Help → Check for Updates…</strong> (Windows). Older versions don’t have the menus used below.</li>
 <li>Open a project folder in Positron (<strong>File → Open Folder</strong>). Posit Assistant works inside the open folder.</li>
 <li>If Positron shows a <strong>Restricted Mode</strong> bar at the top of the window, click <strong>Manage</strong>, then <strong>Trust</strong>, so the assistant can run code in this folder. Only trust folders you created or cloned yourself.</li>
 </ul>
 </section>
+<section id="connect-a-model" class="level2">
+<h2 class="anchored" data-anchor-id="connect-a-model">2. Connect a model</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="provider">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">NRP</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">GitHub Copilot</a></li></ul>
+<div class="tab-content" data-group="provider">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>You need the <strong>join link</strong> from the course email. It isn’t posted on this site. The same email has a video that walks through these steps.</p>
+<section id="get-your-api-key" class="level4">
+<h4 class="anchored" data-anchor-id="get-your-api-key">Get your API key</h4>
+<ol type="1">
+<li>Open the join link in your web browser.</li>
+<li>Log in to NRP. On the CILogon page, choose <strong>University of California, Berkeley</strong> and sign in with CalNet.</li>
+<li>The first time you log in, NRP asks you to accept its Acceptable Use Policy. Read it and accept.</li>
+<li>The <strong>Join a Training</strong> page says you’ve joined the class’s NRP group, <strong>ucb-stat133</strong>, and shows your <strong>API key</strong>. Copy the key, and leave the page open until you’ve pasted it into Positron.</li>
+</ol>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Treat the key like a password. Anyone who has it can send requests as you. Never paste it into a script, a <code>.qmd</code> file, or a repository, and never post it on Ed.</p>
+<p>If you lose the key, or it ends up somewhere public, open the join link again. You get a new key, which replaces the old one.</p>
+</div>
+</div>
+<p>Your access through the join link ends on <strong>December 19, 2026</strong>, and the key stops working then.</p>
+</section>
+<section id="add-the-key-to-posit-assistant" class="level4">
+<h4 class="anchored" data-anchor-id="add-the-key-to-posit-assistant">Add the key to Posit Assistant</h4>
+<ol type="1">
+<li>Open the Command Palette (<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> on macOS, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> on Windows) and run <strong>Posit Assistant: Configure AI Providers</strong>.</li>
+<li>Under <strong>Custom providers</strong>, click <strong>Add custom provider</strong>.</li>
+<li>Fill in the form:
+<ul>
+<li><strong>Provider name:</strong> <code>NRP</code> (you can’t rename it later)</li>
+<li><strong>Provider type:</strong> OpenAI Compatible</li>
+<li><strong>Base URL:</strong> <code>https://ellm.nrp-nautilus.io/v1</code></li>
+<li><strong>API key:</strong> paste your key</li>
+</ul></li>
+<li>Click <strong>Add provider</strong>. NRP now appears in the list of providers. You can close the AI Providers screen.</li>
+</ol>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>Copilot doesn’t use an API key. Instead, Positron signs in to your GitHub account.</p>
+<ol type="1">
+<li>Follow the <a href="../tools/code-completion.html">Code Completion</a> guide through step 3, so that Copilot is on for your GitHub account and connected to Positron. That connection is all Posit Assistant needs.</li>
+<li>If no Copilot models appear when you choose a model (step 4 below), open the Command Palette, run <strong>Posit Assistant: Configure AI Providers</strong>, and check that the GitHub Copilot row is connected.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
 <section id="open-the-chat" class="level2">
-<h2 class="anchored" data-anchor-id="open-the-chat">2. Open the chat</h2>
-<p>Click the <strong>Posit Assistant</strong> icon in the activity bar (the column of icons on the far left of the window). You can also open the Command Palette (<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> on macOS, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> on Windows) and run <strong>View: Show Posit Assistant</strong>.</p>
+<h2 class="anchored" data-anchor-id="open-the-chat">3. Open the chat</h2>
+<p>Open the Command Palette (<kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> on macOS, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> on Windows) and run <strong>Posit Assistant: Focus on Posit Assistant View</strong>.</p>
 <p>The chat panel opens with a text box at the bottom.</p>
 </section>
 <section id="choose-a-model" class="level2">
-<h2 class="anchored" data-anchor-id="choose-a-model">3. Choose a model</h2>
-<p>Click the <strong>model picker</strong> in the bottom right of the chat box and choose one of the models listed under <strong>GitHub Copilot</strong>.</p>
+<h2 class="anchored" data-anchor-id="choose-a-model">4. Choose a model</h2>
+<p>Click the <strong>model picker</strong> in the bottom right of the chat box.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="provider">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">NRP</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">GitHub Copilot</a></li></ul>
+<div class="tab-content" data-group="provider">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<p>Choose <strong>qwen3</strong> under <strong>NRP</strong>. It’s NRP’s main model, and it handles the steps an agent takes, such as running code, well. If it stops partway through a task or never offers to run code, try <strong>gpt-oss</strong>.</p>
+<p>NRP changes its lineup of models from time to time. If qwen3 isn’t in the list, see <a href="https://nrp.ai/llms" class="uri">https://nrp.ai/llms</a> for the current models.</p>
+<p>NRP doesn’t limit how many messages you send, but each key can only generate so much text per minute. If you get an error with the code <code>429</code>, wait a minute and try again.</p>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<p>Choose one of the models under <strong>GitHub Copilot</strong>.</p>
 <p>Each chat message can use several model requests, because the agent works in steps. With Copilot Free you get about 50 chat requests a month, so pick a smaller, cheaper model while you learn. With Copilot Pro (through GitHub Education) you have more room. GitHub lists which models each plan includes and how many requests each one costs at <a href="https://docs.github.com/en/copilot/concepts/billing/copilot-requests" class="uri">https://docs.github.com/en/copilot/concepts/billing/copilot-requests</a>.</p>
-<p>If no GitHub Copilot models appear, run <strong>Posit Assistant: Configure AI Providers</strong> from the Command Palette and check that the GitHub Copilot row is connected.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="choose-a-mode" class="level2">
-<h2 class="anchored" data-anchor-id="choose-a-mode">4. Choose a mode</h2>
+<h2 class="anchored" data-anchor-id="choose-a-mode">5. Choose a mode</h2>
 <p>The <strong>mode picker</strong> in the status bar, at the bottom of the window, sets how much the assistant may do on its own:</p>
 <table class="caption-top table">
 <colgroup>
@@ -398,8 +471,10 @@ ul.task-list li input[type="checkbox"] {
 <p>In this class, use <strong>Ask</strong> or <strong>Normal</strong> while you learn, so that you see every action before it happens. You can type the command in the chat box or use the picker, and you can switch at any point in a conversation.</p>
 </section>
 <section id="have-a-first-conversation" class="level2">
-<h2 class="anchored" data-anchor-id="have-a-first-conversation">5. Have a first conversation</h2>
-<p>Type a message and press <kbd>Return</kbd>. For example, with a script from a problem set open:</p>
+<h2 class="anchored" data-anchor-id="have-a-first-conversation">6. Have a first conversation</h2>
+<p>Type a message and press <kbd>Return</kbd>. A good first message checks that the model can run code. In Normal mode, send:</p>
+<pre><code>How many rows does the mtcars data set have? Run R code to check.</code></pre>
+<p>The assistant shows you the R code it wants to run. Approve it, and it should answer 32. Then try something about your own work. For example, with a script from a problem set open:</p>
 <pre><code>What does each pipeline in this file do?</code></pre>
 <p>Along with your message, the assistant sends the model <strong>context</strong>:</p>
 <ul>
@@ -410,7 +485,7 @@ ul.task-list li input[type="checkbox"] {
 <p>When it wants to run code or change a file (in Normal mode), it shows you exactly what, with buttons to approve or reject. Read it first. You can also run something yourself without involving the model: start a message with <code>!r</code> for R code (<code>!r summary(penguins)</code>) or <code>!</code> for a shell command (<code>! git status</code>), and the result joins the conversation.</p>
 </section>
 <section id="manage-the-conversation" class="level2">
-<h2 class="anchored" data-anchor-id="manage-the-conversation">6. Manage the conversation</h2>
+<h2 class="anchored" data-anchor-id="manage-the-conversation">7. Manage the conversation</h2>
 <ul>
 <li><strong>New chat.</strong> Run <strong>Posit Assistant: New Chat</strong> to start fresh. A new chat starts with empty context, which often works better than a long one that has wandered.</li>
 <li><strong>Token counter.</strong> The counter in the status bar shows how much of the model’s context window the conversation is using. Click it for a breakdown. When the conversation gets close to the limit, the assistant summarizes the earlier messages to make room.</li>
@@ -422,6 +497,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Commit before you let it edit.</strong> With your work committed in <a href="../tools/git.html">Git</a>, you can see exactly what the assistant changed (<code>git diff</code>) and undo it.</li>
 <li><strong>Check its work with code you understand.</strong> The assistant’s answers are predictions, like every other model output. Run the code, look at the result, and ask yourself whether it’s right.</li>
 <li><strong>Give context, not just a question.</strong> Name the data, the columns, and what you’ve already tried.</li>
+<li><strong>Keep private data out of the chat.</strong> What you send, and what the assistant reads from your files and R session, goes to NRP or GitHub. NRP doesn’t allow protected data, such as health or student records, on its machines.</li>
 <li>Posit Assistant changes quickly. If a button or command here has a different name in your version, see the <a href="https://assistant.posit.co/docs/">Posit Assistant docs</a>.</li>
 </ul>
 
