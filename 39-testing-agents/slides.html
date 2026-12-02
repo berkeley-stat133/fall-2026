@@ -329,7 +329,7 @@
 <li class="fragment">Write a property every right answer satisfies.</li>
 <li class="fragment">What’s the most likely <em>wrong</em> answer?</li>
 </ol>
-<div id="timer_e574715bda1d25d26f05647c392a7cac6316f2f2" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+<div id="timer_54e43990c78e7af38215064d011b91da8f2e629c" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
   <div class="countdown-controls">
     <button class="countdown-bump-down">−</button>
     <button class="countdown-bump-up">+</button>
@@ -411,11 +411,11 @@ Differences:
 <p>For each run, mark separately:</p>
 <ul>
 <li class="fragment"><strong>Number:</strong> is its final answer 624?</li>
-<li class="fragment"><strong>Calculation:</strong> does a tool result (as in Agents) show its number, computed with each precinct counted exactly once?</li>
+<li class="fragment"><strong>Calculation:</strong> does a tool result (as in Agents) show its number as the output of the agent’s code? Right or wrong doesn’t matter here, only <em>computed</em>, not read off the data or made up.</li>
 <li class="fragment"><strong>Pass:</strong> both.</li>
 </ul>
 <p>Then circle a run where the trace tells you something the final sentence can’t.</p>
-<div id="timer_e574715bda1d25d26f05647c392a7cac6316f2f2" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+<div id="timer_54e43990c78e7af38215064d011b91da8f2e629c" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
   <div class="countdown-controls">
     <button class="countdown-bump-down">−</button>
     <button class="countdown-bump-up">+</button>
@@ -531,7 +531,7 @@ Differences:
 </div>
 <div class="fragment">
 <p><strong>With your partner:</strong> Which pair of rows changes only the prompt? Only the model? Does scoring the trace change any conclusion?</p>
-<div id="timer_e574715bda1d25d26f05647c392a7cac6316f2f2" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+<div id="timer_54e43990c78e7af38215064d011b91da8f2e629c" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
   <div class="countdown-controls">
     <button class="countdown-bump-down">−</button>
     <button class="countdown-bump-up">+</button>
@@ -672,48 +672,31 @@ Differences:
 </div></div>
 </section></section>
 <section>
-<section id="a-harder-case" class="title-slide slide level1 center">
-<h1>A Harder Case</h1>
+<section id="further-reading" class="title-slide slide level1 center">
+<h1>Further Reading</h1>
 
 </section>
-<section id="one-more-test" class="slide level2 smaller">
-<h2>One more test</h2>
+<section id="further-reading-1" class="slide level2 smaller">
+<h2>Further reading</h2>
 <div class="columns">
-<div class="column" style="width:45%;">
-<p>Inyo County, same columns:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>inyo <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">12</span>, <span class="dv">18</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell fragment">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 × 5
-  SRPREC CDDIST TOTVOTE CNGDEM01 CNGREP01
-  &lt;chr&gt;   &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
-1 101         3     925      368      516
-2 102         3     910      374      499
-3 103         3       8       NA       NA
-4 112         3       5       NA       NA
-5 Total       3    9096     4019     4660</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">sum</span>(inyo<span class="sc">$</span>CNGDEM01[<span class="dv">1</span><span class="sc">:</span><span class="dv">17</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 4018</code></pre>
-</div>
-</div>
-</div><div class="column" style="width:55%;">
-<p><strong>On an index card,</strong> with your partner:</p>
-<ol type="1">
-<li class="fragment">What should the agent answer, and why?</li>
-<li class="fragment">Propose <strong>one test</strong> to add to the eval.</li>
-<li class="fragment">What failure does it catch?</li>
-</ol>
-<div id="timer_e574715bda1d25d26f05647c392a7cac6316f2f2" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
-  <div class="countdown-controls">
-    <button class="countdown-bump-down">−</button>
-    <button class="countdown-bump-up">+</button>
- </div>
- <code class="countdown-time"><span class="countdown-digits minutes">04</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
- </div>
+<div class="column">
+<p><strong>Getting started</strong></p>
+<ul>
+<li>Grace, Hadfield, Olivares &amp; De Jonghe (2026). <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a>. Anthropic Engineering.</li>
+</ul>
+<p><strong>Is the eval itself right?</strong></p>
+<ul>
+<li>Zhu et al.&nbsp;(2025). <a href="https://arxiv.org/abs/2507.02825">Establishing best practices for building rigorous agentic benchmarks</a>.</li>
+<li>Kapoor et al.&nbsp;(2025). <a href="https://arxiv.org/abs/2510.11977">Holistic Agent Leaderboard: The missing infrastructure for AI agent evaluation</a>.</li>
+</ul>
+</div><div class="column">
+<p><strong>Many runs, not one: report <em>x of n</em></strong></p>
+<ul>
+<li>Yao et al.&nbsp;(2024). <a href="https://arxiv.org/abs/2406.12045">τ-bench: A benchmark for tool-agent-user interaction in real-world domains</a>. Introduces pass<sup>k</sup>: <em>every</em> one of k runs succeeds.</li>
+<li>Miller (2024). <a href="https://arxiv.org/abs/2411.00640">Adding error bars to evals</a>.</li>
+<li>Gonzalez-Pumariega et al.&nbsp;(2026). <a href="https://arxiv.org/abs/2604.17849">On the reliability of computer use agents</a>.</li>
+<li>Jiang et al.&nbsp;(2026). <a href="https://arxiv.org/abs/2608.14711">Beyond pass@k: Measuring reliability and security of agentic code generation</a>.</li>
+</ul>
 </div></div>
 
 
