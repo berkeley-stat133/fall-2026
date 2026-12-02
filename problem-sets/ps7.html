@@ -350,6 +350,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#llm-via-api" id="toc-llm-via-api" class="nav-link active" data-scroll-target="#llm-via-api">LLM via API</a></li>
   <li><a href="#completion-and-context" id="toc-completion-and-context" class="nav-link" data-scroll-target="#completion-and-context">Completion and Context</a></li>
   <li><a href="#tool-calls" id="toc-tool-calls" class="nav-link" data-scroll-target="#tool-calls">Tool Calls</a></li>
+  <li><a href="#sql-through-dplyr" id="toc-sql-through-dplyr" class="nav-link" data-scroll-target="#sql-through-dplyr">SQL through dplyr</a></li>
   </ul>
 </nav>
     </div>
@@ -542,6 +543,131 @@ A penguin with 210 mm flippers is predicted to weigh about 4,653 grams.</code></
 <hr>
 <ol start="36" class="example" type="1">
 <li><em>Challenging</em>: In APIs I you requested estimated departures from BART’s API and unnested them into one row per train. Write a function, <code>next_trains()</code>, that takes a station’s abbreviation (such as <code>"DBRK"</code>) and returns the destination and minutes until departure of each train, as text from <code>format_csv()</code>. Offer it to a chat as a tool, then ask the chat “When does the next train leave Downtown Berkeley for Richmond?” Check its answer against your function’s output.</li>
+</ol>
+</section>
+<section id="sql-through-dplyr" class="level3">
+<h3 class="anchored" data-anchor-id="sql-through-dplyr">SQL through dplyr</h3>
+<p>In lecture I primarily worked with a BigQuery database hosted by Google. You are welcome to set up an account to send queries to that database. For this problem set, though, you’ll set up a small database on your own computer using SQLite. If you haven’t already, install <code>dbplyr</code> and <code>RSQLite</code>. Then load the packages and copy <code>babynames</code> into a new database:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dbplyr)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(babynames)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(testthat)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>con <span class="ot">&lt;-</span> DBI<span class="sc">::</span><span class="fu">dbConnect</span>(RSQLite<span class="sc">::</span><span class="fu">SQLite</span>(), <span class="st">":memory:"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">copy_to</span>(con, babynames)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>names_db <span class="ot">&lt;-</span> <span class="fu">tbl</span>(con, <span class="st">"babynames"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol start="37" class="example" type="1">
+<li><p>For each scenario, would you reach for SQL and a database, or stay with a CSV and dplyr? If SQL, name the reason: size, place, many writers, or a shared language.</p>
+<ol type="a">
+<li>A year of every New York City taxi trip, a 40 GB file, to analyze on a laptop with 16 GB of memory.</li>
+<li>The Cal Band’s roster of 250 members, emailed to you as a spreadsheet.</li>
+<li>A campus app that records every meal swipe at every dining hall as it happens.</li>
+<li>Your internship’s customer records, which you have read-only access to and may not copy to your laptop.</li>
+<li>Your team’s weekly sales totals, which you compute in R, a teammate computes in Python, and a dashboard shows in Tableau, all from the same club store tables. Everyone’s numbers must agree.</li>
+</ol></li>
+</ol>
+<ol start="38" class="example" type="1">
+<li><p>A department keeps its course list in this table:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbExecute</span>(con, <span class="st">"</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="st">  CREATE TABLE courses (</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="st">    dept     TEXT    NOT NULL,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="st">    number   INTEGER NOT NULL,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="st">    units    INTEGER CHECK (units &gt;= 1 AND units &lt;= 5),</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="st">    semester TEXT    CHECK (semester IN ('Fa', 'Sp', 'Su'))</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="st">  ) STRICT</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Without running them, predict which of these writes the database accepts. For each one it rejects, name the rule that rejects it. Then run them to check.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbExecute</span>(con, <span class="st">"INSERT INTO courses VALUES ('STAT', 133, 4, 'Fa')"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbExecute</span>(con, <span class="st">"INSERT INTO courses VALUES ('DATA', 100, 'four', 'Sp')"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbExecute</span>(con, <span class="st">"INSERT INTO courses VALUES ('MATH', NULL, 4, 'Fa')"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbExecute</span>(con, <span class="st">"INSERT INTO courses VALUES ('ECON', 1, 4, 'Winter')"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbExecute</span>(con, <span class="st">"INSERT INTO courses VALUES ('CS', 61, 0, 'Fa')"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbExecute</span>(con, <span class="st">"INSERT INTO courses VALUES ('UGBA', 10, NULL, 'Su')"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol>
+<hr>
+<ol start="39" class="example" type="1">
+<li><p>Both of these pipelines find how many babies were named Taylor, by sex. Do they return the same result? How many rows cross from the database to R in each? Write code that computes both numbers.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pipeline A</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>names_db <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(name <span class="sc">==</span> <span class="st">"Taylor"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(sex) <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">births =</span> <span class="fu">sum</span>(n, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collect</span>()</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Pipeline B</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>names_db <span class="sc">|&gt;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">collect</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(name <span class="sc">==</span> <span class="st">"Taylor"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(sex) <span class="sc">|&gt;</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">births =</span> <span class="fu">sum</span>(n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol>
+<hr>
+<ol start="40" class="example" type="1">
+<li><p>Copy this data frame of work shifts into a new table in the database:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>shifts <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>worker, <span class="sc">~</span>day,  <span class="sc">~</span>hours,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Ana"</span>,   <span class="st">"Mon"</span>, <span class="dv">4</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Ben"</span>,   <span class="st">"Mon"</span>, <span class="dv">6</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Ana"</span>,   <span class="st">"Tue"</span>, <span class="dv">3</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Cam"</span>,   <span class="st">"Tue"</span>, <span class="dv">5</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Ben"</span>,   <span class="st">"Wed"</span>, <span class="dv">2</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Ana"</span>,   <span class="st">"Wed"</span>, <span class="dv">1</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">copy_to</span>(con, shifts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li><p>By hand, write out the result of this query: its rows, in order, and its columns.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> worker, <span class="fu">SUM</span>(hours) <span class="kw">AS</span> total, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_shifts</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> shifts</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> hours <span class="op">&gt;</span> <span class="dv">1</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> worker</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> total <span class="kw">DESC</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Write a dplyr pipeline on <code>tbl(con, "shifts")</code> that answers the same question. Use <code>show_query()</code> to see its SQL, then <code>collect()</code> the result and compare it with your answer to (a).</p></li>
+</ol></li>
+</ol>
+<ol start="41" class="example" type="1">
+<li><p>A weather network records daily rainfall, in millimeters, and records <code>NA</code> on a day a station’s gauge failed:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>readings <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>station, <span class="sc">~</span>day, <span class="sc">~</span>mm,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"A"</span>,      <span class="dv">1</span>,    <span class="dv">2</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"A"</span>,      <span class="dv">2</span>,    <span class="cn">NA</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"A"</span>,      <span class="dv">3</span>,    <span class="dv">0</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"B"</span>,      <span class="dv">1</span>,    <span class="dv">5</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"B"</span>,      <span class="dv">2</span>,    <span class="cn">NA</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"B"</span>,      <span class="dv">3</span>,    <span class="cn">NA</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">copy_to</span>(con, readings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Predict what this query returns, then run it to check. To run SQL from R, put the query in a string and send it with <code>DBI::dbGetQuery(con, "SELECT ...")</code>, as in lecture. (<code>DBI::dbExecute()</code>, which you used on the course list above, is for statements that change the database; <code>dbGetQuery()</code> is for queries that return a table.)</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> station, <span class="fu">SUM</span>(mm) <span class="kw">AS</span> total, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_days, <span class="fu">COUNT</span>(mm) <span class="kw">AS</span> n_recorded</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> readings</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> station</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What would <code>sum(mm)</code> give for each station in R, on the data frame <code>readings</code>? Which would you report as station B’s rainfall for the three days, and why?</p></li>
+</ol>
+<hr>
+<ol start="42" class="example" type="1">
+<li>Using <code>DBI::dbGetQuery()</code>, write SQL by hand that gives the number of babies named Taylor in each year from 2010 on, girls and boys together, in order of year.</li>
+</ol>
+<hr>
+<ol start="43" class="example" type="1">
+<li><p><em>Challenging</em>: A teammate translated “the three most common girls’ names in 2017” into SQL:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> name, <span class="fu">SUM</span>(n) <span class="kw">AS</span> births</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> babynames</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="dt">year</span> <span class="op">=</span> <span class="dv">2017</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> name</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> births <span class="kw">DESC</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>It runs, and its first answer is Emma. Build the smallest table you can whose correct answer you know by hand and on which this query gives the wrong answer. Write the expected result first, then use <code>expect_equal()</code> to show that the teammate’s query fails your test and a corrected query passes it.</p></li>
 </ol>
 
 

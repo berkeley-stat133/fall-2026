@@ -161,3 +161,148 @@ In APIs II you wrote requests to a `/babynames` endpoint that took a name and a 
 * * *
 
 @. *Challenging*: In APIs I you requested estimated departures from BART's API and unnested them into one row per train. Write a function, `next_trains()`, that takes a station's abbreviation (such as `"DBRK"`) and returns the destination and minutes until departure of each train, as text from `format_csv()`. Offer it to a chat as a tool, then ask the chat "When does the next train leave Downtown Berkeley for Richmond?" Check its answer against your function's output.
+
+### SQL through dplyr
+
+In lecture I primarily worked with a BigQuery database hosted by Google. You are welcome to set up an account to send queries to that database. For this problem set, though, you'll set up a small database on your own computer using SQLite. If you haven't already, install `dbplyr` and `RSQLite`. Then load the packages and copy `babynames` into a new database:
+
+```{r}
+#| message: false
+library(tidyverse)
+library(dbplyr)
+library(babynames)
+library(testthat)
+
+con <- DBI::dbConnect(RSQLite::SQLite(), ":memory:")
+copy_to(con, babynames)
+names_db <- tbl(con, "babynames")
+```
+
+@. For each scenario, would you reach for SQL and a database, or stay with a CSV and dplyr? If SQL, name the reason: size, place, many writers, or a shared language.
+
+    a. A year of every New York City taxi trip, a 40 GB file, to analyze on a laptop with 16 GB of memory.
+    b. The Cal Band's roster of 250 members, emailed to you as a spreadsheet.
+    c. A campus app that records every meal swipe at every dining hall as it happens.
+    d. Your internship's customer records, which you have read-only access to and may not copy to your laptop.
+    e. Your team's weekly sales totals, which you compute in R, a teammate computes in Python, and a dashboard shows in Tableau, all from the same club store tables. Everyone's numbers must agree.
+
+@. A department keeps its course list in this table:
+
+    ```{r}
+    #| label: courses-schema
+    #| results: hide
+    DBI::dbExecute(con, "
+      CREATE TABLE courses (
+        dept     TEXT    NOT NULL,
+        number   INTEGER NOT NULL,
+        units    INTEGER CHECK (units >= 1 AND units <= 5),
+        semester TEXT    CHECK (semester IN ('Fa', 'Sp', 'Su'))
+      ) STRICT
+    ")
+    ```
+
+    Without running them, predict which of these writes the database accepts. For each one it rejects, name the rule that rejects it. Then run them to check.
+
+    ```{r}
+    #| eval: false
+    DBI::dbExecute(con, "INSERT INTO courses VALUES ('STAT', 133, 4, 'Fa')")
+    DBI::dbExecute(con, "INSERT INTO courses VALUES ('DATA', 100, 'four', 'Sp')")
+    DBI::dbExecute(con, "INSERT INTO courses VALUES ('MATH', NULL, 4, 'Fa')")
+    DBI::dbExecute(con, "INSERT INTO courses VALUES ('ECON', 1, 4, 'Winter')")
+    DBI::dbExecute(con, "INSERT INTO courses VALUES ('CS', 61, 0, 'Fa')")
+    DBI::dbExecute(con, "INSERT INTO courses VALUES ('UGBA', 10, NULL, 'Su')")
+    ```
+
+* * *
+
+@. Both of these pipelines find how many babies were named Taylor, by sex. Do they return the same result? How many rows cross from the database to R in each? Write code that computes both numbers.
+
+    ```{r}
+    #| eval: false
+    # Pipeline A
+    names_db |>
+      filter(name == "Taylor") |>
+      group_by(sex) |>
+      summarize(births = sum(n, na.rm = TRUE)) |>
+      collect()
+
+    # Pipeline B
+    names_db |>
+      collect() |>
+      filter(name == "Taylor") |>
+      group_by(sex) |>
+      summarize(births = sum(n))
+    ```
+
+* * *
+
+@. Copy this data frame of work shifts into a new table in the database:
+
+    ```{r}
+    shifts <- tribble(
+      ~worker, ~day,  ~hours,
+      "Ana",   "Mon", 4,
+      "Ben",   "Mon", 6,
+      "Ana",   "Tue", 3,
+      "Cam",   "Tue", 5,
+      "Ben",   "Wed", 2,
+      "Ana",   "Wed", 1
+    )
+    copy_to(con, shifts)
+    ```
+
+    a. By hand, write out the result of this query: its rows, in order, and its columns.
+
+        ```sql
+        SELECT worker, SUM(hours) AS total, COUNT(*) AS n_shifts
+        FROM shifts
+        WHERE hours > 1
+        GROUP BY worker
+        ORDER BY total DESC
+        ```
+
+    b. Write a dplyr pipeline on `tbl(con, "shifts")` that answers the same question. Use `show_query()` to see its SQL, then `collect()` the result and compare it with your answer to (a).
+
+@. A weather network records daily rainfall, in millimeters, and records `NA` on a day a station's gauge failed:
+
+    ```{r}
+    readings <- tribble(
+      ~station, ~day, ~mm,
+      "A",      1,    2,
+      "A",      2,    NA,
+      "A",      3,    0,
+      "B",      1,    5,
+      "B",      2,    NA,
+      "B",      3,    NA
+    )
+    copy_to(con, readings)
+    ```
+
+    Predict what this query returns, then run it to check. To run SQL from R, put the query in a string and send it with `DBI::dbGetQuery(con, "SELECT ...")`, as in lecture. (`DBI::dbExecute()`, which you used on the course list above, is for statements that change the database; `dbGetQuery()` is for queries that return a table.)
+
+    ```sql
+    SELECT station, SUM(mm) AS total, COUNT(*) AS n_days, COUNT(mm) AS n_recorded
+    FROM readings
+    GROUP BY station
+    ```
+
+    What would `sum(mm)` give for each station in R, on the data frame `readings`? Which would you report as station B's rainfall for the three days, and why?
+
+* * *
+
+@. Using `DBI::dbGetQuery()`, write SQL by hand that gives the number of babies named Taylor in each year from 2010 on, girls and boys together, in order of year.
+
+* * *
+
+@. *Challenging*: A teammate translated "the three most common girls' names in 2017" into SQL:
+
+    ```sql
+    SELECT name, SUM(n) AS births
+    FROM babynames
+    WHERE year = 2017
+    GROUP BY name
+    ORDER BY births DESC
+    LIMIT 3
+    ```
+
+    It runs, and its first answer is Emma. Build the smallest table you can whose correct answer you know by hand and on which this query gives the wrong answer. Write the expected result first, then use `expect_equal()` to show that the teammate's query fails your test and a corrected query passes it.
