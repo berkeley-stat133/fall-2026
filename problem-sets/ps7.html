@@ -335,6 +335,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Posit Assistant</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tools/portfolio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Portfolio</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -351,6 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#completion-and-context" id="toc-completion-and-context" class="nav-link" data-scroll-target="#completion-and-context">Completion and Context</a></li>
   <li><a href="#tool-calls" id="toc-tool-calls" class="nav-link" data-scroll-target="#tool-calls">Tool Calls</a></li>
   <li><a href="#sql-through-dplyr" id="toc-sql-through-dplyr" class="nav-link" data-scroll-target="#sql-through-dplyr">SQL through dplyr</a></li>
+  <li><a href="#testing-agents" id="toc-testing-agents" class="nav-link" data-scroll-target="#testing-agents">Testing Agents</a></li>
   </ul>
 </nav>
     </div>
@@ -669,6 +676,139 @@ A penguin with 210 mm flippers is predicted to weigh about 4,653 grams.</code></
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>It runs, and its first answer is Emma. Build the smallest table you can whose correct answer you know by hand and on which this query gives the wrong answer. Write the expected result first, then use <code>expect_equal()</code> to show that the teammate’s query fails your test and a corrected query passes it.</p></li>
 </ol>
+</section>
+<section id="testing-agents" class="level3">
+<h3 class="anchored" data-anchor-id="testing-agents">Testing Agents</h3>
+<p>These problems are about the eval from lecture.</p>
+<div class="site-only">
+
+</div>
+<p>For lecture, we ran each of four setups in ten fresh chats on Sierra County’s file and got this table:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">setup</th>
+<th style="text-align: left;">model</th>
+<th style="text-align: left;">prompt</th>
+<th style="text-align: center;">number</th>
+<th style="text-align: center;">calculation</th>
+<th style="text-align: center;">pass</th>
+<th style="text-align: center;">attempts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: left;">claude-haiku-5-5</td>
+<td style="text-align: left;">plain</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">claude-haiku-5-5</td>
+<td style="text-align: left;">revised</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: left;">claude-sonnet-5-5</td>
+<td style="text-align: left;">revised</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: left;">claude-sonnet-5-5</td>
+<td style="text-align: left;">plain</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">10</td>
+</tr>
+</tbody>
+</table>
+<p>Here is how we made it:</p>
+<ul>
+<li>The task. The agent gets <code>precincts.csv</code>, Sierra County’s 19 precincts from Project 4’s data with a <code>Total</code> row at the bottom, and is asked: “How many votes did the Democratic congressional candidate (<code>CNGDEM01</code>) get in total?”</li>
+<li>The answer key, written before any runs. The right answer is 624. The most likely wrong answer is 1,248, from summing every row, <code>Total</code> row included, which counts each precinct twice.</li>
+<li>The agent. Each setup is a model, a system prompt, and one tool, <code>run_r</code>, that runs R code in the folder holding the file. It’s built with <code>ellmer</code>, as in the Tool Calls lecture.</li>
+<li>The setups. Two models, Haiku and Sonnet, each with two prompts. The revised prompt adds one sentence to the plain one: “First establish what one row of the data represents, and show how you checked.”</li>
+<li>The runs. Each setup ran ten times, each in a new chat, so no run saw another’s conversation. The system prompt, the tool, and the file stayed the same.</li>
+<li>The scoring. We read each run’s saved tool calls and marked it on the same three criteria as the run cards in lecture. Number: the number it reported is 624. Calculation: a tool result shows the number it reported as the output of its code, whether or not that number is right.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> A number read off the printed data, or never printed at all, fails. Pass: both.</li>
+<li>The columns. <code>number</code>, <code>calculation</code>, and <code>pass</code> count the runs that met each criterion, and <code>attempts</code> counts all runs.</li>
+</ul>
+<ol start="44" class="example" type="1">
+<li><p>For each claim, say whether one run of a setup could support it or whether it needs many runs. If no number of runs could prove it, say so, and say what a set of runs can show instead.</p>
+<ol type="a">
+<li>Haiku with the plain prompt can report 624.</li>
+<li>Haiku with the plain prompt sometimes reports a number its code never computed.</li>
+<li>Haiku with the plain prompt reports 624 more often than not.</li>
+<li>Sonnet with the revised prompt never reads its answer off the <code>Total</code> row.</li>
+</ol></li>
+</ol>
+<ol start="45" class="example" type="1">
+<li><p>Let’s investigate how we actually produced the runs in this table. Here is a shortened version of the script that made them, for setup A. It sets the instructions every run gets, then runs ten fresh chats:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>system_prompt <span class="ot">&lt;-</span> <span class="fu">paste</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"You are a data analysis agent working in R. Use the run_r tool to run R"</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"code; the tidyverse is installed. Answer the user's question with a number."</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>prompt <span class="ot">&lt;-</span> <span class="fu">paste</span>(</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"precincts.csv holds one county's 2024 general election results."</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"How many votes did the Democratic congressional candidate (CNGDEM01) get in total?"</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>answers <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">10</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) {</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  chat <span class="ot">&lt;-</span> <span class="fu">chat_claude</span>(<span class="at">model =</span> <span class="st">"claude-haiku-5-5"</span>, <span class="at">system_prompt =</span> system_prompt)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(run_r)                 <span class="co"># one tool: run R code in the folder</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  answers[i] <span class="ot">&lt;-</span> chat<span class="sc">$</span><span class="fu">chat</span>(prompt)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol type="a">
+<li>Why is <code>chat_claude()</code> called inside the loop? What would change about the ten runs if it were called once, before <code>for</code>?</li>
+<li>After the loop, <code>answers</code> holds ten final responses. Which columns of the table could you fill in from <code>answers</code> alone, and which couldn’t you? Add two lines to the loop so it keeps what the other columns need.</li>
+<li>What would you change to run setup B? Setup D? Setup C? Why doesn’t the table compare A with C?</li>
+</ol></li>
+</ol>
+<ol start="46" class="example" type="1">
+<li><p>Use the table.</p>
+<ol type="a">
+<li>Write one sentence, in the form the lecture recommends, comparing Haiku’s two prompts.</li>
+<li>A classmate writes: “Revising the prompt triples Haiku’s accuracy.” Give two reasons the eval doesn’t support this sentence.</li>
+</ol></li>
+</ol>
+<ol start="47" class="example" type="1">
+<li><p><em>Challenging</em>: Run a small eval of your own with the free model from the Tool Calls problems. Download <a href="../39-testing-agents/data/sierra.csv"><code>sierra.csv</code></a> and save it as <code>precincts.csv</code>. Write your answer key first. Then use the loop from the second problem, with <code>chat_openrouter()</code> in place of <code>chat_claude()</code>, to run the plain prompt in five fresh chats. Score each run on Number, Calculation, and Pass, and report the result as in the third problem. Then change one thing, the prompt or the model, and run five more.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>sierra <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"sierra.csv"</span>, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">SRPREC =</span> <span class="st">"c"</span>))</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(sierra, <span class="st">"precincts.csv"</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>run_r <span class="ot">&lt;-</span> <span class="fu">tool</span>(</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(code) {</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    out <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">capture.output</span>(<span class="fu">eval</span>(<span class="fu">parse</span>(<span class="at">text =</span> code), <span class="at">envir =</span> <span class="fu">globalenv</span>())),</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">error =</span> <span class="cf">function</span>(e) <span class="fu">paste</span>(<span class="st">"Error:"</span>, <span class="fu">conditionMessage</span>(e))</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste</span>(out, <span class="at">collapse =</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>  },</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"run_r"</span>,</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">description =</span> <span class="st">"Run R code in the working directory and return its printed output."</span>,</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">arguments =</span> <span class="fu">list</span>(<span class="at">code =</span> <span class="fu">type_string</span>(<span class="st">"R code to run"</span>))</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol>
 
 
 </section>
@@ -679,6 +819,7 @@ A penguin with 210 mm flippers is predicted to weigh about 4,653 grams.</code></
 <ol>
 <li id="fn1"><p>Use the filters available in the left sidebar. Note that some models are free up to a certain number of queries per day, so be judicious.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>If the response is an authentication error, the variable is not set in this terminal. See “Check that it worked” in the <a href="../tools/openrouter.html">OpenRouter guide</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>This is a change from the slides shown in lecture, where Calculation also required the computed number to be right. Here it only asks whether the reported number was computed, so a run that sums every row and honestly reports 1,248 passes Calculation and fails Number.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

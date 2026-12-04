@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="pr-title pr-desc">
+  <title id="pr-title">Moving a course project repo to your own GitHub account</title>
+  <!-- The fragment classes animate this diagram where it is inlined in 40-world-of-abstraction/slides.qmd; elsewhere (as an img) they do nothing. -->
+  <desc id="pr-desc">Your project repository lives in the course organization, is private, and you have only Write access, so you cannot make it public. Instead, from your local clone, push it to a new empty public repository on your own account, which you own.</desc>
+  <defs>
+    <marker id="pr-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#006666"/>
+    </marker>
+    <marker id="pr-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/>
+    </marker>
+    <marker id="pr-ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FF3D7F"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="640" fill="#ffffff"/>
+
+  <!-- Blocked direct route -->
+  <g class="fragment" data-fragment-index="3">
+  <path d="M170,178 C300,40 900,40 1030,178" fill="none" stroke="#FF3D7F" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#pr-ahp)"/>
+  <circle cx="600" cy="74" r="20" fill="#FF3D7F"/>
+  <path d="M591,65 L609,83 M609,65 L591,83" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <text x="600" y="126" text-anchor="middle" font-size="20" fill="#c2185b" font-weight="600">“Change visibility” needs Admin access</text>
+  <text x="600" y="152" text-anchor="middle" font-size="17" fill="#555">You only have Write, so you can't make the course repo public</text>
+  </g>
+
+  <!-- Box 1: course org -->
+  <g class="fragment" data-fragment-index="1">
+    <rect x="40" y="180" width="260" height="250" rx="14" fill="#f4f8f8" stroke="#006666" stroke-width="2"/>
+    <path d="M40,194 a14,14 0 0 1 14,-14 h232 a14,14 0 0 1 14,14 v32 h-260 z" fill="#006666"/>
+    <text x="170" y="210" text-anchor="middle" font-size="16" fill="#fff" font-weight="600">berkeley-stat133-projects</text>
+    <text x="170" y="250" text-anchor="middle" font-size="15" fill="#555">course organization</text>
+    <!-- lock -->
+    <rect x="152" y="290" width="36" height="28" rx="4" fill="#555"/>
+    <path d="M159,290 v-10 a11,11 0 0 1 22,0 v10" fill="none" stroke="#555" stroke-width="4"/>
+    <text x="170" y="350" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="16" fill="#222">project3-YourName</text>
+    <text x="170" y="380" text-anchor="middle" font-size="16" fill="#222" font-weight="600">Private</text>
+    <text x="170" y="406" text-anchor="middle" font-size="15" fill="#555">you: Write access</text>
+  </g>
+
+  <!-- Box 2: laptop, with the arrows into and out of it -->
+  <g class="fragment" data-fragment-index="4">
+    <rect x="470" y="180" width="260" height="250" rx="14" fill="#fafafa" stroke="#8a8a8a" stroke-width="2"/>
+    <path d="M470,194 a14,14 0 0 1 14,-14 h232 a14,14 0 0 1 14,14 v32 h-260 z" fill="#8a8a8a"/>
+    <text x="600" y="210" text-anchor="middle" font-size="16" fill="#fff" font-weight="600">your computer</text>
+    <text x="600" y="250" text-anchor="middle" font-size="15" fill="#555">your local clone</text>
+    <!-- laptop icon -->
+    <rect x="574" y="272" width="52" height="34" rx="3" fill="none" stroke="#555" stroke-width="4"/>
+    <path d="M562,312 h76 l-6,8 h-64 z" fill="#555"/>
+    <text x="600" y="350" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="16" fill="#222">project3-YourName/</text>
+    <text x="600" y="380" text-anchor="middle" font-size="16" fill="#222" font-weight="600">every commit</text>
+    <text x="600" y="406" text-anchor="middle" font-size="15" fill="#555">full history comes along</text>
+  </g>
+
+  <!-- Box 3: your account -->
+  <g class="fragment" data-fragment-index="2">
+    <rect x="900" y="180" width="260" height="250" rx="14" fill="#eef8f0" stroke="#28A745" stroke-width="2"/>
+    <path d="M900,194 a14,14 0 0 1 14,-14 h232 a14,14 0 0 1 14,14 v32 h-260 z" fill="#28A745"/>
+    <text x="1030" y="210" text-anchor="middle" font-size="16" fill="#fff" font-weight="600">your-username</text>
+    <text x="1030" y="250" text-anchor="middle" font-size="15" fill="#555">your own GitHub account</text>
+    <!-- globe -->
+    <circle cx="1030" cy="296" r="21" fill="none" stroke="#555" stroke-width="3.5"/>
+    <ellipse cx="1030" cy="296" rx="9" ry="21" fill="none" stroke="#555" stroke-width="3"/>
+    <path d="M1009,296 h42" stroke="#555" stroke-width="3"/>
+    <text x="1030" y="350" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="15" fill="#222">stat133-life-in-data</text>
+    <text x="1030" y="380" text-anchor="middle" font-size="16" fill="#222" font-weight="600">Public</text>
+    <text x="1030" y="406" text-anchor="middle" font-size="15" fill="#555">you: Owner</text>
+  </g>
+
+  <!-- Arrows between boxes (same step as box 2) -->
+  <g class="fragment" data-fragment-index="4">
+  <line x1="306" y1="320" x2="462" y2="320" stroke="#8a8a8a" stroke-width="3" marker-end="url(#pr-ahg)"/>
+  <text x="385" y="304" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="16" fill="#555">git clone</text>
+  <text x="385" y="346" text-anchor="middle" font-size="15" fill="#8a8a8a">already done</text>
+
+  <line x1="736" y1="320" x2="892" y2="320" stroke="#006666" stroke-width="4" marker-end="url(#pr-ah)"/>
+  <text x="815" y="304" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="16" fill="#006666" font-weight="600">git push</text>
+  </g>
+
+  <!-- Steps -->
+  <g class="fragment" data-fragment-index="5" font-size="19" fill="#222">
+    <circle cx="74" cy="494" r="16" fill="#006666"/>
+    <text x="74" y="500" text-anchor="middle" fill="#fff" font-weight="700" font-size="17">1</text>
+    <text x="104" y="501">On github.com, create a new <tspan font-weight="700">empty, public</tspan> repo on your account (no README).</text>
+
+    <circle cx="74" cy="544" r="16" fill="#006666"/>
+    <text x="74" y="550" text-anchor="middle" fill="#fff" font-weight="700" font-size="17">2</text>
+    <text x="104" y="551" font-family="IBM Plex Mono, Menlo, monospace" font-size="18">git remote set-url origin https://github.com/your-username/stat133-life-in-data.git</text>
+
+    <circle cx="74" cy="594" r="16" fill="#006666"/>
+    <text x="74" y="600" text-anchor="middle" fill="#fff" font-weight="700" font-size="17">3</text>
+    <text x="104" y="601" font-family="IBM Plex Mono, Menlo, monospace" font-size="18">git push -u origin main</text>
+  </g>
+</svg>

@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bb62276ab45c84d9efd712f51ff97b5a.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <title>STAT 133 – A World of Abstraction</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+      }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode
+      { color: #24292e;  }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #24292e; } /* Normal */
+    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
+    code span.an { color: #6a737d; } /* Annotation */
+    code span.at { color: #d73a49; } /* Attribute */
+    code span.bn { color: #005cc5; } /* BaseN */
+    code span.bu { color: #d73a49; } /* BuiltIn */
+    code span.cf { color: #d73a49; } /* ControlFlow */
+    code span.ch { color: #032f62; } /* Char */
+    code span.cn { color: #005cc5; } /* Constant */
+    code span.co { color: #6a737d; } /* Comment */
+    code span.cv { color: #6a737d; } /* CommentVar */
+    code span.do { color: #6a737d; } /* Documentation */
+    code span.dt { color: #d73a49; } /* DataType */
+    code span.dv { color: #005cc5; } /* DecVal */
+    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
+    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
+    code span.fl { color: #005cc5; } /* Float */
+    code span.fu { color: #6f42c1; } /* Function */
+    code span.im { color: #032f62; } /* Import */
+    code span.in { color: #6a737d; } /* Information */
+    code span.kw { color: #d73a49; } /* Keyword */
+    code span.op { color: #24292e; } /* Operator */
+    code span.ot { color: #6f42c1; } /* Other */
+    code span.pp { color: #d73a49; } /* Preprocessor */
+    code span.re { color: #6a737d; } /* RegionMarker */
+    code span.sc { color: #005cc5; } /* SpecialChar */
+    code span.ss { color: #032f62; } /* SpecialString */
+    code span.st { color: #032f62; } /* String */
+    code span.va { color: #e36209; } /* Variable */
+    code span.vs { color: #032f62; } /* VerbatimString */
+    code span.wa { color: #ff5555; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-19f39ed1046effbb1fbc98caf63af5ca.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-drop/drop-runtime.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-magic-move/magic-move.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-image="../site_libs/quarto-contrib/quarto-project/stat133/stat133slides/stat133_slide.png" data-background-size="contain" class="quarto-title-block center">
+  <h1 class="title">A World of Abstraction</h1>
+  <p class="subtitle">Finding Your Level</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section id="section" class="slide level2 intro" data-background-color="var(--intro-bg)">
+<h2></h2>
+<div class="columns">
+<div class="column">
+<h3 id="last-time">Last Time</h3>
+<ol type="1">
+<li class="fragment">One run: what it <em>can</em> do.</li>
+<li class="fragment">Test a <em>property</em> of every right answer.</li>
+<li class="fragment">An <em>eval</em> scores many runs.</li>
+<li class="fragment">Score the <em>trace</em>, not just the answer.</li>
+<li class="fragment">Change <em>one thing</em>; report <em>x of n</em>.</li>
+</ol>
+</div></div>
+</section>
+<section id="agenda" class="slide level2">
+<h2>Agenda</h2>
+<ol type="1">
+<li class="fragment">One task</li>
+<li class="fragment">Project Studio Showcase</li>
+<li class="fragment">A Course in Metaphors</li>
+<li class="fragment">A World of Abstraction</li>
+</ol>
+</section>
+<section>
+<section id="one-task" class="title-slide slide level1 center">
+<h1>One Task</h1>
+
+</section>
+<section id="one-task-1" class="slide level2">
+<h2>One Task</h2>
+<ul>
+<li class="fragment">Please take out a phone or computer and open up your email.</li>
+<li class="fragment">Start a new email.</li>
+<li class="fragment">Address it to yourself.</li>
+<li class="fragment">In the subject line, write “Fill out your Evals!”.</li>
+<li class="fragment">Click send.</li>
+</ul>
+<div class="fragment">
+<blockquote>
+<p>Thank you</p>
+</blockquote>
+</div>
+</section></section>
+<section>
+<section id="project-studio-showcase" class="title-slide slide level1 center">
+<h1>Project Studio Showcase</h1>
+
+</section>
+<section id="project-studio-showcase-1" class="slide level2">
+<h2>Project Studio Showcase</h2>
+<p><a href="https://edstem.org/us/courses/104038/discussion/8585940" class="uri">https://edstem.org/us/courses/104038/discussion/8585940</a></p>
+</section>
+<section id="take-your-projects-with-you" class="slide level2">
+<h2>Take Your Projects With You</h2>
+<div class="portfolio-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewbox="0 0 1200 640" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="pr-title pr-desc">
+  <title id="pr-title">Moving a course project repo to your own GitHub account</title>
+  <!-- The fragment classes animate this diagram where it is inlined in 40-world-of-abstraction/slides.qmd; elsewhere (as an img) they do nothing. -->
+  <desc id="pr-desc">Your project repository lives in the course organization, is private, and you have only Write access, so you cannot make it public. Instead, from your local clone, push it to a new empty public repository on your own account, which you own.</desc>
+  <defs>
+    <marker id="pr-ah" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="8" markerheight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#006666"></path>
+    </marker>
+    <marker id="pr-ahg" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="8" markerheight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"></path>
+    </marker>
+    <marker id="pr-ahp" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="8" markerheight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FF3D7F"></path>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="640" fill="#ffffff"></rect>
+
+  <!-- Blocked direct route -->
+  <g class="fragment" data-fragment-index="3">
+  <path d="M170,178 C300,40 900,40 1030,178" fill="none" stroke="#FF3D7F" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#pr-ahp)"></path>
+  <circle cx="600" cy="74" r="20" fill="#FF3D7F"></circle>
+  <path d="M591,65 L609,83 M609,65 L591,83" stroke="#fff" stroke-width="4" stroke-linecap="round"></path>
+  <text x="600" y="126" text-anchor="middle" font-size="20" fill="#c2185b" font-weight="600">“Change visibility” needs Admin access</text>
+  <text x="600" y="152" text-anchor="middle" font-size="17" fill="#555">You only have Write, so you can't make the course repo public</text>
+  </g>
+
+  <!-- Box 1: course org -->
+  <g class="fragment" data-fragment-index="1">
+    <rect x="40" y="180" width="260" height="250" rx="14" fill="#f4f8f8" stroke="#006666" stroke-width="2"></rect>
+    <path d="M40,194 a14,14 0 0 1 14,-14 h232 a14,14 0 0 1 14,14 v32 h-260 z" fill="#006666"></path>
+    <text x="170" y="210" text-anchor="middle" font-size="16" fill="#fff" font-weight="600">berkeley-stat133-projects</text>
+    <text x="170" y="250" text-anchor="middle" font-size="15" fill="#555">course organization</text>
+    <!-- lock -->
+    <rect x="152" y="290" width="36" height="28" rx="4" fill="#555"></rect>
+    <path d="M159,290 v-10 a11,11 0 0 1 22,0 v10" fill="none" stroke="#555" stroke-width="4"></path>
+    <text x="170" y="350" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="16" fill="#222">project3-YourName</text>
+    <text x="170" y="380" text-anchor="middle" font-size="16" fill="#222" font-weight="600">Private</text>
+    <text x="170" y="406" text-anchor="middle" font-size="15" fill="#555">you: Write access</text>
+  </g>
+
+  <!-- Box 2: laptop, with the arrows into and out of it -->
+  <g class="fragment" data-fragment-index="4">
+    <rect x="470" y="180" width="260" height="250" rx="14" fill="#fafafa" stroke="#8a8a8a" stroke-width="2"></rect>
+    <path d="M470,194 a14,14 0 0 1 14,-14 h232 a14,14 0 0 1 14,14 v32 h-260 z" fill="#8a8a8a"></path>
+    <text x="600" y="210" text-anchor="middle" font-size="16" fill="#fff" font-weight="600">your computer</text>
+    <text x="600" y="250" text-anchor="middle" font-size="15" fill="#555">your local clone</text>
+    <!-- laptop icon -->
+    <rect x="574" y="272" width="52" height="34" rx="3" fill="none" stroke="#555" stroke-width="4"></rect>
+    <path d="M562,312 h76 l-6,8 h-64 z" fill="#555"></path>
+    <text x="600" y="350" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="16" fill="#222">project3-YourName/</text>
+    <text x="600" y="380" text-anchor="middle" font-size="16" fill="#222" font-weight="600">every commit</text>
+    <text x="600" y="406" text-anchor="middle" font-size="15" fill="#555">full history comes along</text>
+  </g>
+
+  <!-- Box 3: your account -->
+  <g class="fragment" data-fragment-index="2">
+    <rect x="900" y="180" width="260" height="250" rx="14" fill="#eef8f0" stroke="#28A745" stroke-width="2"></rect>
+    <path d="M900,194 a14,14 0 0 1 14,-14 h232 a14,14 0 0 1 14,14 v32 h-260 z" fill="#28A745"></path>
+    <text x="1030" y="210" text-anchor="middle" font-size="16" fill="#fff" font-weight="600">your-username</text>
+    <text x="1030" y="250" text-anchor="middle" font-size="15" fill="#555">your own GitHub account</text>
+    <!-- globe -->
+    <circle cx="1030" cy="296" r="21" fill="none" stroke="#555" stroke-width="3.5"></circle>
+    <ellipse cx="1030" cy="296" rx="9" ry="21" fill="none" stroke="#555" stroke-width="3"></ellipse>
+    <path d="M1009,296 h42" stroke="#555" stroke-width="3"></path>
+    <text x="1030" y="350" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="15" fill="#222">stat133-life-in-data</text>
+    <text x="1030" y="380" text-anchor="middle" font-size="16" fill="#222" font-weight="600">Public</text>
+    <text x="1030" y="406" text-anchor="middle" font-size="15" fill="#555">you: Owner</text>
+  </g>
+
+  <!-- Arrows between boxes (same step as box 2) -->
+  <g class="fragment" data-fragment-index="4">
+  <line x1="306" y1="320" x2="462" y2="320" stroke="#8a8a8a" stroke-width="3" marker-end="url(#pr-ahg)"></line>
+  <text x="385" y="304" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="16" fill="#555">git clone</text>
+  <text x="385" y="346" text-anchor="middle" font-size="15" fill="#8a8a8a">already done</text>
+
+  <line x1="736" y1="320" x2="892" y2="320" stroke="#006666" stroke-width="4" marker-end="url(#pr-ah)"></line>
+  <text x="815" y="304" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="16" fill="#006666" font-weight="600">git push</text>
+  </g>
+
+  <!-- Steps -->
+  <g class="fragment" data-fragment-index="5" font-size="19" fill="#222">
+    <circle cx="74" cy="494" r="16" fill="#006666"></circle>
+    <text x="74" y="500" text-anchor="middle" fill="#fff" font-weight="700" font-size="17">1</text>
+    <text x="104" y="501">On github.com, create a new <tspan font-weight="700">empty, public</tspan> repo on your account (no README).</text>
+
+    <circle cx="74" cy="544" r="16" fill="#006666"></circle>
+    <text x="74" y="550" text-anchor="middle" fill="#fff" font-weight="700" font-size="17">2</text>
+    <text x="104" y="551" font-family="IBM Plex Mono, Menlo, monospace" font-size="18">git remote set-url origin https://github.com/your-username/stat133-life-in-data.git</text>
+
+    <circle cx="74" cy="594" r="16" fill="#006666"></circle>
+    <text x="74" y="600" text-anchor="middle" fill="#fff" font-weight="700" font-size="17">3</text>
+    <text x="104" y="601" font-family="IBM Plex Mono, Menlo, monospace" font-size="18">git push -u origin main</text>
+  </g>
+</svg>
+</div>
+<style>
+.reveal .portfolio-diagram svg { display: block; height: 640px; width: auto; margin: 0 auto; }
+</style>
+<p><a href="https://stat133.berkeley.edu/fall-2026/tools/portfolio.html" class="fragment" data-fragment-index="6" style="font-size: 0.7em;">Details: stat133.berkeley.edu/fall-2026/tools/portfolio.html</a></p>
+</section></section>
+<section>
+<section id="a-course-in-metaphors" class="title-slide slide level1 center">
+<h1>A Course in Metaphors</h1>
+
+</section>
+<section id="data-on-your-computer" class="slide level2 unit">
+<h2>Data on Your Computer</h2>
+</section>
+<section id="section-1" class="slide level2 metaphor-scene" data-background-image="images/scenes/tree.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>file system</p>
+</div>
+</section>
+<section id="data-structures" class="slide level2 unit">
+<h2>Data Structures</h2>
+</section>
+<section id="section-2" class="slide level2 metaphor-scene" data-background-image="images/scenes/vineyard.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>atomic vector</p>
+</div>
+</section>
+<section id="section-3" class="slide level2 metaphor-scene" data-background-image="images/scenes/train.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>list</p>
+</div>
+</section>
+<section id="programming" class="slide level2 unit">
+<h2>Programming</h2>
+</section>
+<section id="section-4" class="slide level2 metaphor-scene" data-background-image="images/scenes/crossroads.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>if-else</p>
+</div>
+</section>
+<section id="section-5" class="slide level2 metaphor-scene" data-background-image="images/scenes/mill.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>function</p>
+</div>
+</section>
+<section id="wrangling-visualizing" class="slide level2 unit">
+<h2>Wrangling &amp; Visualizing</h2>
+</section>
+<section id="section-6" class="slide level2 metaphor-scene" data-background-image="images/scenes/tents.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>group-by</p>
+</div>
+</section>
+<section id="section-7" class="slide level2 metaphor-scene" data-background-image="images/scenes/war-room.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>plot</p>
+</div>
+</section>
+<section id="section-8" class="slide level2 metaphor-scene" data-background-image="images/scenes/bridgetown.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>join</p>
+</div>
+</section>
+<section id="sharing-your-work" class="slide level2 unit">
+<h2>Sharing Your Work</h2>
+</section>
+<section id="section-9" class="slide level2 metaphor-scene" data-background-image="images/scenes/medusa.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>add &amp; commit</p>
+</div>
+</section>
+<section id="section-10" class="slide level2 metaphor-scene" data-background-image="images/scenes/market.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>package</p>
+</div>
+</section>
+<section id="special-kinds-of-data" class="slide level2 unit">
+<h2>Special Kinds of Data</h2>
+</section>
+<section id="section-11" class="slide level2 metaphor-scene" data-background-image="images/scenes/thieves-guild.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>regular expression</p>
+</div>
+</section>
+<section id="section-12" class="slide level2 metaphor-scene" data-background-image="images/scenes/pirate-islands.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>spatial join</p>
+</div>
+</section>
+<section id="data-beyond-your-computer" class="slide level2 unit">
+<h2>Data Beyond Your Computer</h2>
+</section>
+<section id="section-13" class="slide level2 metaphor-scene" data-background-image="images/scenes/bakery.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>API</p>
+</div>
+</section>
+<section id="section-14" class="slide level2 metaphor-scene" data-background-image="images/scenes/hoard.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>SQL query</p>
+</div>
+</section>
+<section id="working-with-llms" class="slide level2 unit">
+<h2>Working with LLMs</h2>
+</section>
+<section id="section-15" class="slide level2 metaphor-scene" data-background-image="images/scenes/printing-press.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>LLM</p>
+</div>
+</section>
+<section id="section-16" class="slide level2 metaphor-scene" data-background-image="images/scenes/apiary.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>tool call</p>
+</div>
+</section>
+<section id="section-17" class="slide level2 metaphor-scene" data-background-image="images/scenes/giants.jpg" data-background-size="cover">
+<h2></h2>
+<div class="fragment scene-label">
+<p>agent</p>
+</div>
+<style>
+.reveal .slides section.metaphor-scene .scene-label {
+  position: absolute;
+  left: 50%;
+  bottom: 60px;
+  transform: translateX(-50%);
+  padding: 0.25em 0.9em;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  color: #f5f5f5;
+  font-family: var(--r-heading-font);
+  font-size: 2.2em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+</style>
+</section></section>
+<section>
+<section id="a-world-of-abstraction" class="title-slide slide level1 center">
+<h1>A World of Abstraction</h1>
+
+</section>
+<section id="section-18" class="slide level2" data-background-image="images/english-good.png" data-background-size="contain">
+<h2></h2>
+</section>
+<section id="section-19" class="slide level2" data-background-image="images/english-bad.png" data-background-size="contain">
+<h2></h2>
+</section>
+<section id="section-20" class="slide level2">
+<h2></h2>
+<div style="font-family: Georgia, serif; font-size: 2em; border-left: 5px solid #ccc; padding-left: 20px; margin: 40px 0; font-style: italic;">
+<p>Let’s say, two men are trying to drive a stake into the ground. One of them has a hammer, and the other says, ‘when I nod my head, hit it with a hammer,’</p>
+</div>
+</section>
+<section id="section-21" class="slide level2">
+<h2></h2>
+
+<img data-src="images/bike-flat.jpg" class="r-stretch"><blockquote>
+<p>What do you do when you get a flat tire?</p>
+</blockquote>
+</section>
+<section id="section-22" class="slide level2 ladder-slide">
+<h2></h2>
+<div class="ladder-steps">
+<div class="fragment fade-in-then-semi-out rung">
+<p><span class="rung-label">Loose English</span></p>
+<p>“Combine these two data sets.”</p>
+</div>
+<div class="fragment fade-in-then-semi-out rung">
+<p><span class="rung-label">Informed English</span></p>
+<p>“Inner join these two data frames by <code>name</code>.”</p>
+</div>
+<div class="fragment fade-in-then-semi-out rung">
+<p><span class="rung-label">tidyverse</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">inner_join</span>(band_members, band_instruments,</span>
+<span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>           <span class="at">by =</span> <span class="fu">join_by</span>(name))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="fragment fade-in-then-semi-out rung">
+<p><span class="rung-label">base R</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">merge</span>(band_members, band_instruments, <span class="at">by =</span> <span class="st">"name"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="fragment fade-in-then-semi-out rung">
+<p><span class="rung-label">C (inside <code>merge()</code>, simplified)</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> nx<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span>j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> ny<span class="op">;</span> j<span class="op">++)</span></span>
+<span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>xkey<span class="op">[</span>i<span class="op">]</span> <span class="op">==</span> ykey<span class="op">[</span>j<span class="op">])</span> <span class="op">{</span> xi<span class="op">[</span>k<span class="op">]</span> <span class="op">=</span> i<span class="op">;</span> yi<span class="op">[</span>k<span class="op">]</span> <span class="op">=</span> j<span class="op">;</span> k<span class="op">++;</span> <span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="fragment fade-in-then-semi-out rung">
+<p><span class="rung-label">Assembly (x86-64, simplified)</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode nasm code-with-copy"><code class="sourceCode nasm"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">inner:</span> <span class="kw">mov</span>  <span class="kw">eax</span><span class="op">,</span> <span class="op">[</span><span class="kw">rsi</span> <span class="op">+</span> <span class="kw">rcx</span><span class="op">*</span><span class="dv">4</span><span class="op">]</span>   <span class="co">; ykey[j]</span></span>
+<span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>       <span class="kw">cmp</span>  <span class="kw">eax</span><span class="op">,</span> <span class="kw">edx</span>             <span class="co">; == xkey[i]?</span></span>
+<span id="cb4-3"><a aria-hidden="true" tabindex="-1"></a>       <span class="cf">jne</span>  next</span>
+<span id="cb4-4"><a aria-hidden="true" tabindex="-1"></a>       ...                       <span class="co">; record the pair</span></span>
+<span id="cb4-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">next:</span>  <span class="kw">inc</span>  <span class="kw">rcx</span>                  <span class="co">; j++</span></span>
+<span id="cb4-6"><a aria-hidden="true" tabindex="-1"></a>       <span class="kw">cmp</span>  <span class="kw">rcx</span><span class="op">,</span> <span class="kw">r8</span></span>
+<span id="cb4-7"><a aria-hidden="true" tabindex="-1"></a>       <span class="cf">jl</span>   inner</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<style>
+.reveal .ladder-steps {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 52%;
+}
+.reveal .ladder-steps .rung { margin-bottom: 0.45em; font-size: 0.74em; }
+.reveal .ladder-steps .rung p { margin: 0; }
+.reveal .ladder-steps .rung-label {
+  display: block;
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0e7c7b;
+}
+.reveal .ladder-steps .rung-label code { text-transform: none; }
+.reveal .ladder-steps div.sourceCode,
+.reveal .ladder-steps pre { margin: 0.1em 0 0; }
+.reveal .ladder-steps pre code { font-size: 0.85em; line-height: 1.3; }
+</style>
+</section>
+<section id="computing-in-the-ai-era" class="slide level2">
+<h2>Computing in the AI Era</h2>
+<div style="font-family: Georgia, serif; font-size: 2em; margin-top: 60px;">
+<ul>
+<li class="fragment">Understand one layer of abstraction deeper than others.</li>
+<li class="fragment">Be answerable for your work.</li>
+</ul>
+</div>
+</section>
+<section id="section-23" class="slide level2 intro" data-background-color="var(--intro-bg)">
+<h2></h2>
+<div class="absolute fragment" style="bottom: 40px; right: 60px; ">
+<p><span class="the-end">The End</span></p>
+</div>
+<style>
+.reveal .slides section.intro .the-end {
+  font-family: var(--r-heading-font);
+  font-size: 2.5em;
+  font-weight: 700;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+</style>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../assets/stat133-logo-vsmall.png" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-drop/drop-runtime.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-magic-move/magic-move.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-sticky-annotations/sticky-annotations.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":false},
+'chalkboard': {"buttons":false,"chalkEffect":0.2},
+'drop': {"button":false,"shortcut":"`","engine":"webr","webr":{"packages":[]},"pyodide":{"packages":[]}},
+'magicMove': {},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: false,
+
+        // Display the page number of the current slide
+        slideNumber: 'c',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, RevealDrop, RevealMagicMove, RevealStickyAnnotations, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script type="text/javascript">
+      window.addEventListener('load', function() {
+        var logo = document.querySelector('.slide-logo');
+        logo.addEventListener('click', function() {
+          // Get the referrer URL
+          var referrer = document.referrer;
+
+          // Check if the referrer is from the same origin for security purposes
+          if (referrer && new URL(referrer).origin === window.location.origin) {
+          // Redirect to the referrer URL
+          window.location.href = referrer;
+          } else {
+            // Fallback action if there's no referrer or it's from a different origin
+            // For example, redirect to a home page or show a message
+            window.location.href = '/'; // Redirecting to the home page
+          }
+        });
+      });
+      Reveal.addEventListener('slidechanged', (event) => {
+        if (event.indexh === 0) {
+          Reveal.configure({ slideNumber: null });
+        }
+        if (event.indexh === 1) { 
+          Reveal.configure({ slideNumber: 'c' });
+        }
+      });
+    </script>
+    
+
+</body></html>

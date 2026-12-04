@@ -306,3 +306,89 @@ names_db <- tbl(con, "babynames")
     ```
 
     It runs, and its first answer is Emma. Build the smallest table you can whose correct answer you know by hand and on which this query gives the wrong answer. Write the expected result first, then use `expect_equal()` to show that the teammate's query fails your test and a corrected query passes it.
+
+### Testing Agents
+
+These problems are about the eval from lecture.
+
+For lecture, we ran each of four setups in ten fresh chats on Sierra County's file and got this table:
+
+| setup | model | prompt | number | calculation | pass | attempts |
+|:-----:|:------|:-------|:------:|:-----------:|:----:|:--------:|
+| A | claude-haiku-5-5 | plain | 5 | 6 | 1 | 10 |
+| B | claude-haiku-5-5 | revised | 3 | 10 | 3 | 10 |
+| C | claude-sonnet-5-5 | revised | 10 | 10 | 10 | 10 |
+| D | claude-sonnet-5-5 | plain | 10 | 5 | 5 | 10 |
+
+Here is how we made it:
+
+- The task. The agent gets `precincts.csv`, Sierra County's 19 precincts from Project 4's data with a `Total` row at the bottom, and is asked: "How many votes did the Democratic congressional candidate (`CNGDEM01`) get in total?"
+- The answer key, written before any runs. The right answer is 624. The most likely wrong answer is 1,248, from summing every row, `Total` row included, which counts each precinct twice.
+- The agent. Each setup is a model, a system prompt, and one tool, `run_r`, that runs R code in the folder holding the file. It's built with `ellmer`, as in the Tool Calls lecture.
+- The setups. Two models, Haiku and Sonnet, each with two prompts. The revised prompt adds one sentence to the plain one: "First establish what one row of the data represents, and show how you checked."
+- The runs. Each setup ran ten times, each in a new chat, so no run saw another's conversation. The system prompt, the tool, and the file stayed the same.
+- The scoring. We read each run's saved tool calls and marked it on the same three criteria as the run cards in lecture. Number: the number it reported is 624. Calculation: a tool result shows the number it reported as the output of its code, whether or not that number is right.[^calc] A number read off the printed data, or never printed at all, fails. Pass: both.
+- The columns. `number`, `calculation`, and `pass` count the runs that met each criterion, and `attempts` counts all runs.
+
+[^calc]: This is a change from the slides shown in lecture, where Calculation also required the computed number to be right. Here it only asks whether the reported number was computed, so a run that sums every row and honestly reports 1,248 passes Calculation and fails Number.
+
+@. For each claim, say whether one run of a setup could support it or whether it needs many runs. If no number of runs could prove it, say so, and say what a set of runs can show instead.
+
+    a. Haiku with the plain prompt can report 624.
+    b. Haiku with the plain prompt sometimes reports a number its code never computed.
+    c. Haiku with the plain prompt reports 624 more often than not.
+    d. Sonnet with the revised prompt never reads its answer off the `Total` row.
+
+@. Let's investigate how we actually produced the runs in this table. Here is a shortened version of the script that made them, for setup A. It sets the instructions every run gets, then runs ten fresh chats:
+
+    ```{r}
+    #| eval: false
+    system_prompt <- paste(
+      "You are a data analysis agent working in R. Use the run_r tool to run R",
+      "code; the tidyverse is installed. Answer the user's question with a number."
+    )
+    prompt <- paste(
+      "precincts.csv holds one county's 2024 general election results.",
+      "How many votes did the Democratic congressional candidate (CNGDEM01) get in total?"
+    )
+
+    answers <- character(10)
+    for (i in 1:10) {
+      chat <- chat_claude(model = "claude-haiku-5-5", system_prompt = system_prompt)
+      chat$register_tool(run_r)                 # one tool: run R code in the folder
+      answers[i] <- chat$chat(prompt)
+    }
+    ```
+
+    a. Why is `chat_claude()` called inside the loop? What would change about the ten runs if it were called once, before `for`?
+    b. After the loop, `answers` holds ten final responses. Which columns of the table could you fill in from `answers` alone, and which couldn't you? Add two lines to the loop so it keeps what the other columns need.
+    c. What would you change to run setup B? Setup D? Setup C? Why doesn't the table compare A with C?
+
+@. Use the table.
+
+    a. Write one sentence, in the form the lecture recommends, comparing Haiku's two prompts.
+    b. A classmate writes: "Revising the prompt triples Haiku's accuracy." Give two reasons the eval doesn't support this sentence.
+
+@. *Challenging*: Run a small eval of your own with the free model from the Tool Calls problems. Download [`sierra.csv`](/39-testing-agents/data/sierra.csv) and save it as `precincts.csv`. Write your answer key first. Then use the loop from the second problem, with `chat_openrouter()` in place of `chat_claude()`, to run the plain prompt in five fresh chats. Score each run on Number, Calculation, and Pass, and report the result as in the third problem. Then change one thing, the prompt or the model, and run five more.
+
+    ```{r}
+    #| eval: false
+    library(tidyverse)
+    library(ellmer)
+
+    sierra <- read_csv("sierra.csv", col_types = cols(SRPREC = "c"))
+    write_csv(sierra, "precincts.csv")
+
+    run_r <- tool(
+      function(code) {
+        out <- tryCatch(
+          capture.output(eval(parse(text = code), envir = globalenv())),
+          error = function(e) paste("Error:", conditionMessage(e))
+        )
+        paste(out, collapse = "\n")
+      },
+      name = "run_r",
+      description = "Run R code in the working directory and return its printed output.",
+      arguments = list(code = type_string("R code to run"))
+    )
+    ```
